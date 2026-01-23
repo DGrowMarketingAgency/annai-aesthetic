@@ -15,6 +15,39 @@
     />
   </head>
   <body>
+    <div id="page-loader">
+      <!-- Chrome / Modern Browsers -->
+      <div class="infinityChrome">
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+
+      <!-- Fallback (ALL browsers) -->
+      <div class="infinityFallback">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <!-- SVG goo -->
+      <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
+        <defs>
+          <filter id="goo">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" />
+            <feColorMatrix
+              in="blur"
+              mode="matrix"
+              values="1 0 0 0 0
+                  0 1 0 0 0
+                  0 0 1 0 0
+                  0 0 0 18 -7"
+            />
+          </filter>
+        </defs>
+      </svg>
+    </div>
+    <!-- ================================================= -->
     <div class="hero">
       <div class="rigth-overlay">
         <img src="./Assets/images/bg-overlay2.png" alt="" />
