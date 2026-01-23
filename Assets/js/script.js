@@ -337,3 +337,21 @@ if (visionSection) {
     { threshold: 0.3 },
   ).observe(visionSection);
 }
+document.addEventListener("DOMContentLoaded", () => {
+  const chromeLoader = document.querySelector(".infinityChrome");
+  const fallback = document.querySelector(".infinityFallback");
+
+  const supportsOffset = CSS.supports("offset-path", "path('M0 0 L1 1')");
+
+  if (!supportsOffset) {
+    chromeLoader.style.display = "none";
+    fallback.style.display = "block";
+  }
+});
+
+window.addEventListener("load", () => {
+  const loader = document.getElementById("page-loader");
+  loader.style.opacity = "0";
+  loader.style.transition = "opacity .6s ease";
+  setTimeout(() => loader.remove(), 600);
+});

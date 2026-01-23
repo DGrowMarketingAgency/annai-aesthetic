@@ -2376,3 +2376,91 @@ ul li {
     display: none;
   }
 }
+#page-loader {
+  position: fixed;
+  inset: 0;
+  background: #fffaf5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+}
+
+/* ===== THEME ===== */
+:root {
+  --main: #af803e;
+  --light: #f4f4f4;
+}
+
+/* ===== ORIGINAL CHROME DESIGN ===== */
+.infinityChrome {
+  width: 128px;
+  height: 60px;
+  position: relative;
+}
+
+.infinityChrome div {
+  width: 16px;
+  height: 16px;
+  background: var(--main);
+  border-radius: 50%;
+  position: absolute;
+  filter: url(#goo);
+  animation: moveSvg 6s linear infinite;
+  offset-path: path(
+    "M64 30 C78 44 84 56 98 56 C112 56 124 44 124 30 C124 16 112 4 98 4 C84 4 78 16 64 30 C50 44 40 56 26 56 C12 56 0 44 0 30 C0 16 12 4 26 4 C40 4 50 16 64 30 Z"
+  );
+}
+
+.infinityChrome div:nth-child(2) {
+  animation-delay: -2s;
+}
+.infinityChrome div:nth-child(3) {
+  animation-delay: -4s;
+}
+
+@keyframes moveSvg {
+  to {
+    offset-distance: 100%;
+  }
+}
+
+/* ===== FALLBACK (ALL BROWSERS) ===== */
+.infinityFallback {
+  display: none;
+  width: 120px;
+  height: 40px;
+  position: relative;
+}
+
+.infinityFallback span {
+  width: 14px;
+  height: 14px;
+  background: var(--main);
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  animation: fallbackMove 1.5s infinite ease-in-out;
+}
+
+.infinityFallback span:nth-child(1) {
+  left: 0;
+}
+.infinityFallback span:nth-child(2) {
+  left: 50px;
+  animation-delay: 0.15s;
+}
+.infinityFallback span:nth-child(3) {
+  left: 100px;
+  animation-delay: 0.3s;
+}
+
+@keyframes fallbackMove {
+  0%,
+  100% {
+    transform: translateY(-50%) scale(1);
+  }
+  50% {
+    transform: translateY(-70%) scale(0.7);
+  }
+}
