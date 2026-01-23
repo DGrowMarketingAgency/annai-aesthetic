@@ -426,6 +426,9 @@ ul li {
       #af803e
     );
   }
+  .hero {
+    height: 100%;
+  }
 }
 
 /* ================= SMALL MOBILE ================= */
@@ -453,6 +456,9 @@ ul li {
   }
   .right-img-overlay {
     height: auto;
+  }
+  .hero {
+    height: 100%;
   }
 }
 
