@@ -65,7 +65,8 @@ if (track && cards.length) {
   let sliderIndex = 0;
   let sliderInterval;
   const gap = 30;
-  let cardWidth = cards[0].offsetWidth + gap;
+  const getCardWidth = () => cards[0].offsetWidth + gap;
+  let cardWidth = getCardWidth();
 
   const updatePosition = () => {
     track.style.transform = `translateX(-${sliderIndex * cardWidth}px)`;
@@ -88,6 +89,10 @@ if (track && cards.length) {
     cardWidth = cards[0].offsetWidth + gap;
     updatePosition();
   });
+  // window.addEventListener("resize", () => {
+  //   cardWidth = getCardWidth();
+  //   updatePosition();
+  // });
 
   startSlider();
   track.addEventListener("mouseenter", stopSlider);
@@ -206,36 +211,40 @@ document.addEventListener("DOMContentLoaded", () => {
 const serviceSection = document.querySelector(".servicesectionpage");
 const serviceCards = document.querySelectorAll(".servicesectionpage-card");
 
-const serviceObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
+if (serviceSection && serviceCards.length) {
+  const isMobile = window.innerWidth <= 768;
+
+  const serviceObserver = new IntersectionObserver(
+    ([entry]) => {
       if (entry.isIntersecting) {
         serviceCards.forEach((card, index) => {
           setTimeout(() => {
             card.classList.add("active");
-          }, index * 120); // stagger effect
+          }, index * 120);
         });
-      } else {
+      } else if (!isMobile) {
+        // Only remove on desktop
         serviceCards.forEach((card) => {
           card.classList.remove("active");
         });
       }
-    });
-  },
-  {
-    threshold: 0.25,
-    rootMargin: "0px 0px -80px 0px",
-  },
-);
+    },
+    {
+      threshold: isMobile ? 0.05 : 0.25,
+      rootMargin: isMobile ? "0px" : "0px 0px -80px 0px",
+    },
+  );
 
-serviceObserver.observe(serviceSection);
+  serviceObserver.observe(serviceSection);
+}
 
+/* ================= WHY SECTION ================= */
 const whySection = document.querySelector(".servicewhy");
 const whyCards = document.querySelectorAll(".servicewhy-card");
 
-const whyObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
+if (whySection && whyCards.length) {
+  const whyObserver = new IntersectionObserver(
+    ([entry]) => {
       if (entry.isIntersecting) {
         whyCards.forEach((card, index) => {
           setTimeout(() => {
@@ -247,12 +256,84 @@ const whyObserver = new IntersectionObserver(
           card.classList.remove("active");
         });
       }
-    });
-  },
-  {
-    threshold: 0.25,
-    rootMargin: "0px 0px -80px 0px",
-  },
-);
+    },
+    {
+      threshold: 0.25,
+      rootMargin: "0px 0px -80px 0px",
+    },
+  );
 
-whyObserver.observe(whySection);
+  whyObserver.observe(whySection);
+}
+
+/* ================= MOBILE MENU ================= */
+const menuBtn = document.querySelector(".mobile-menu-btn");
+const mobileMenu = document.querySelector(".mobile-menu");
+const menuOverlay = document.querySelector(".mobile-menu-overlay");
+const closeBtn = document.querySelector(".mobile-menu-close");
+
+if (menuBtn && mobileMenu && menuOverlay && closeBtn) {
+  menuBtn.addEventListener("click", () => {
+    mobileMenu.classList.add("active");
+    menuOverlay.classList.add("active");
+  });
+
+  closeBtn.addEventListener("click", closeMenu);
+  menuOverlay.addEventListener("click", closeMenu);
+}
+
+function closeMenu() {
+  mobileMenu.classList.remove("active");
+  menuOverlay.classList.remove("active");
+}
+
+// ================= ABOUT PAGE ANIMATION ================= */
+// ================= ABOUT PAGE ANIMATION ================= */
+// ================= ABOUT PAGE ANIMATION ================= */
+const aboutSection1 = document.querySelector(".aboutpagesection1");
+const aboutItems1 = document.querySelectorAll(".aboutpagesection1-anim");
+
+if (aboutSection1) {
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (entry.isIntersecting) {
+        aboutItems1.forEach((el, i) => {
+          setTimeout(() => el.classList.add("active"), i * 200);
+        });
+      } else {
+        aboutItems1.forEach((el) => el.classList.remove("active"));
+      }
+    },
+    { threshold: 0.3 },
+  );
+
+  observer.observe(aboutSection1);
+}
+//
+// TAB SWITCHING
+const vTabs = document.querySelectorAll(".visionsction-tab");
+const vPanels = document.querySelectorAll(".visionsction-panel");
+
+vTabs.forEach((tab) => {
+  tab.addEventListener("click", () => {
+    vTabs.forEach((t) => t.classList.remove("active"));
+    vPanels.forEach((p) => p.classList.remove("active"));
+
+    tab.classList.add("active");
+    document.getElementById(tab.dataset.tab).classList.add("active");
+  });
+});
+
+// SCROLL ANIMATION (SAFE)
+const visionSection = document.querySelector(".visionsction");
+
+if (visionSection) {
+  new IntersectionObserver(
+    ([entry]) => {
+      if (entry.isIntersecting) {
+        visionSection.classList.add("active");
+      }
+    },
+    { threshold: 0.3 },
+  ).observe(visionSection);
+}
